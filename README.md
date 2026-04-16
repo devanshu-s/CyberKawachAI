@@ -1,11 +1,59 @@
-<div align="center">
+# Turtlee.Ai Architecture
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+## System Architecture
+```mermaid
+graph TD
+    User[User Device] --> FE[Frontend Dashboard]
+    User --> EXT[Browser Extension]
+    User --> DSK[Desktop Agent]
+    User --> MOB[Mobile App]
 
-  <h1>Built with AI Studio</h2>
+    FE --> GW[API Gateway / Express]
+    EXT --> GW
+    DSK --> GW
+    MOB --> GW
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+    GW --> BEAMI[BEAMI++ Engine]
+    
+    subgraph BEAMI++ Pipeline
+        BEAMI --> S1[Stage 1: Provenance]
+        S1 --> S2[Stage 2: Fast Detectors]
+        S2 --> S3[Stage 3: Initial Fusion]
+        S3 --> S4[Stage 4: Expert Escalation]
+        S4 --> S5[Stage 5: Final Fusion]
+        S5 --> S6[Stage 6: Cloud Escalation]
+    end
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+    S4 --> GEMINI[Gemini API / Expert Models]
+    S6 --> CLOUD[Cloud Ensemble]
+    
+    GW --> DB[(PostgreSQL)]
+    GW --> REDIS[(Redis Cache)]
+```
 
-</div>
+## BEAMI++ Decision Flow
+```mermaid
+flowchart TD
+    Start[Input Media] --> S1{Provenance Check}
+    S1 --> S2[Fast Lightweight Detectors]
+    S2 --> S3[Initial Fusion]
+    S3 --> S3_1{Risk > Threshold?}
+    S3_1 -- No --> Safe[Return SAFE]
+    S3_1 -- Yes --> S4[Expert Escalation]
+    S4 --> S5[Final Hybrid Fusion]
+    S5 --> S5_1{Uncertain?}
+    S5_1 -- No --> Result[Return Result]
+    S5_1 -- Yes --> S6[Cloud Escalation]
+    S6 --> Final[Final Decision]
+```
+
+## Setup Instructions
+1. `npm install`
+2. `npm run dev` (Starts Express + Vite)
+3. Configure `GEMINI_API_KEY` in `.env`
+
+## Project Structure
+- `/src/server`: Backend logic and BEAMI++ engine.
+- `/src/client`: React dashboard.
+- `/src/shared`: Shared types.
+- `/scaffolds`: Scaffolding for other platforms.

@@ -1,0 +1,6 @@
+{
+  "name": "CyberKawach.AI",
+  "description": "Advanced AI-powered Cyber Command Center for Law Enforcement. Real-time detection of deepfakes, misinformation, and digital threats using the BEAMI++ engine.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["Law Enforcement Dashboard", "Real-time Threat Intelligence", "Deepfake Forensics"]
+}
